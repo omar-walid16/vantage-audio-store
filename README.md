@@ -43,9 +43,11 @@ Built with React and Vite as a static single-page app. There is no backend: a se
 | --- | --- |
 | ![Checkout](docs/screenshots/checkout.jpg) | ![Admin](docs/screenshots/admin.jpg) |
 
-| Order history | Mobile |
+| Cart | Order history |
 | --- | --- |
-| ![Account](docs/screenshots/account.jpg) | ![Mobile](docs/screenshots/home-mobile.jpg) |
+| ![Cart](docs/screenshots/cart.jpg) | ![Account](docs/screenshots/account.jpg) |
+
+<p align="center"><img src="docs/screenshots/home-mobile.jpg" alt="Mobile home" width="320" /></p>
 
 ## Stack
 
