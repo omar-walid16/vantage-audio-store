@@ -1063,9 +1063,16 @@
 }
 
 @media (max-width: 640px) {
+  /* One line at 320-430px: the strip is a fixed, long string, so the type
+     scales with the viewport instead of wrapping. */
   .announcement {
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
+    font-size: clamp(0.42rem, 2.25vw, 0.68rem);
+    letter-spacing: 0.05em;
+    padding: 0.5rem 0.625rem;
+  }
+
+  .announcement span {
+    margin: 0 0.22rem;
   }
 
   .field-grid {
