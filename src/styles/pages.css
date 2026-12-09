@@ -1005,6 +1005,13 @@
 
   .nav-inner {
     gap: 1rem;
+    flex-wrap: nowrap;
+  }
+
+  /* brand stays left, the actions (account, bag, menu) sit against the right edge */
+  .nav-actions {
+    margin-left: auto;
+    gap: 0.9rem;
   }
 
   .shop-layout {
