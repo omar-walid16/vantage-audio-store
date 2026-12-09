@@ -344,13 +344,15 @@ export const api = {
   },
 }
 
-export const money = (value) =>
-  new Intl.NumberFormat('en-US', {
+export const money = (value) => {
+  const amount = Number(value) || 0
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
-    minimumFractionDigits: 0,
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
-  }).format(Number(value) || 0)
+  }).format(amount)
+}
 
 export const asset = (path) => {
   if (!path) return ''
