@@ -4,7 +4,7 @@ A complete, production-shaped e-commerce front end: product catalogue with searc
 
 Built with React and Vite as a static single-page app. There is no backend: a service layer mocks every network call and persists to `localStorage`, so the whole store runs from a CDN and can be pointed at a real API by editing one file.
 
-**Live demo:** https://vantage-audio-store.vercel.app
+**Live demo:** https://vantage-audio-store-omars-projects-9593554d.vercel.app
 **Demo accounts:** customer `demo@vantage.audio` / `demo1234` · admin `admin@vantage.audio` / `admin1234`
 
 ![Storefront home](docs/screenshots/home.jpg)
