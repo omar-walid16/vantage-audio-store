@@ -57,7 +57,7 @@ export default function OrderConfirmation() {
         <span className="order-hero__mark" aria-hidden="true">
           ✓
         </span>
-        <p className="eyebrow">{justPlaced ? 'Payment received' : 'Order'}</p>
+        <p className="eyebrow">{justPlaced ? 'Order placed' : 'Order'}</p>
         <h1>{justPlaced ? 'Thank you, the order is in.' : `Order ${order.id}`}</h1>
         <p className="page-head__lede">
           A receipt is on its way to {order.customer.email}. Order <strong>{order.id}</strong> was placed on{' '}
@@ -104,7 +104,7 @@ export default function OrderConfirmation() {
             <dd>{money(order.tax)}</dd>
           </div>
           <div className="summary-totals__grand">
-            <dt>Total paid</dt>
+            <dt>Total</dt>
             <dd>{money(order.total)}</dd>
           </div>
         </dl>
@@ -125,9 +125,19 @@ export default function OrderConfirmation() {
           <div>
             <h3>Payment</h3>
             <p>
-              {order.payment.brand} ending {order.payment.last4}
-              <br />
-              Simulated payment
+              {order.payment ? (
+                <>
+                  {order.payment.brand} ending {order.payment.last4}
+                  <br />
+                  Simulated payment
+                </>
+              ) : (
+                <>
+                  Demo checkout
+                  <br />
+                  No payment taken
+                </>
+              )}
             </p>
           </div>
           <div>
