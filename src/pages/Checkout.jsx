@@ -12,31 +12,6 @@ const emptyForm = {
   city: '',
   postalCode: '',
   country: '',
-  cardName: '',
-  cardNumber: '',
-  expiry: '',
-  cvc: '',
-}
-
-const onlyDigits = (value) => value.replace(/\D/g, '')
-
-function formatCardNumber(value) {
-  const digits = onlyDigits(value).slice(0, 16)
-  return digits.replace(/(\d{4})(?=\d)/g, '$1 ')
-}
-
-function formatExpiry(value) {
-  const digits = onlyDigits(value).slice(0, 4)
-  if (digits.length <= 2) return digits
-  return `${digits.slice(0, 2)}/${digits.slice(2)}`
-}
-
-function cardBrand(number) {
-  const digits = onlyDigits(number)
-  if (digits.startsWith('4')) return 'Visa'
-  if (/^5[1-5]/.test(digits)) return 'Mastercard'
-  if (/^3[47]/.test(digits)) return 'Amex'
-  return 'Card'
 }
 
 export default function Checkout() {
@@ -47,7 +22,6 @@ export default function Checkout() {
     ...emptyForm,
     name: user?.name || '',
     email: user?.email || '',
-    cardName: user?.name || '',
   }))
   const [errors, setErrors] = useState({})
   const [processing, setProcessing] = useState(false)
@@ -57,10 +31,7 @@ export default function Checkout() {
   const total = useMemo(() => Math.round((subtotal + shipping + tax) * 100) / 100, [subtotal, shipping, tax])
 
   const update = (field) => (event) => {
-    let value = event.target.value
-    if (field === 'cardNumber') value = formatCardNumber(value)
-    if (field === 'expiry') value = formatExpiry(value)
-    if (field === 'cvc') value = onlyDigits(value).slice(0, 4)
+    const value = event.target.value
     setForm((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
@@ -73,16 +44,6 @@ export default function Checkout() {
     if (!form.city.trim()) next.city = 'Enter a city.'
     if (!form.postalCode.trim()) next.postalCode = 'Enter a postal code.'
     if (!form.country.trim()) next.country = 'Enter a country.'
-    if (!form.cardName.trim()) next.cardName = 'Enter the name on the card.'
-    if (onlyDigits(form.cardNumber).length < 15) next.cardNumber = 'Enter a 16-digit card number.'
-    if (!/^\d{2}\/\d{2}$/.test(form.expiry)) next.expiry = 'Use MM/YY.'
-    else {
-      const [month, year] = form.expiry.split('/').map(Number)
-      if (month < 1 || month > 12) next.expiry = 'Month must be 01–12.'
-      const expires = new Date(2000 + year, month, 1)
-      if (expires < new Date()) next.expiry = 'That card has expired.'
-    }
-    if (onlyDigits(form.cvc).length < 3) next.cvc = 'Enter the 3-digit code.'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -115,13 +76,13 @@ export default function Checkout() {
           postalCode: form.postalCode.trim(),
           country: form.country.trim(),
         },
-        payment: { brand: cardBrand(form.cardNumber), last4: onlyDigits(form.cardNumber).slice(-4) },
+        payment: null,
         userId: user?.id || null,
       })
       clear()
       navigate(`/order/${order.id}`, { replace: true, state: { justPlaced: true } })
     } catch (error) {
-      setFailure(error.message || 'Payment could not be completed. Try again.')
+      setFailure(error.message || 'The demo order could not be completed. Try again.')
       setProcessing(false)
     }
   }
@@ -152,8 +113,7 @@ export default function Checkout() {
         <p className="eyebrow">Checkout</p>
         <h1>Almost yours</h1>
         <p className="page-head__lede">
-          This is a demo storefront: the payment step is simulated and no card is charged. Use any test number, such as
-          4242 4242 4242 4242.
+          This is a demo storefront: checkout is simulated, no payment is taken and no card details are asked for.
         </p>
       </header>
 
@@ -186,26 +146,9 @@ export default function Checkout() {
             <h2>
               <span className="step">3</span> Payment
             </h2>
-            <p className="checkout__hint">Simulated card payment. Nothing is charged and no card data leaves this page.</p>
-            <div className="field-grid">
-              {field('cardName', 'Name on card', { autoComplete: 'cc-name', placeholder: 'OMAR WALID', className: 'span-2' })}
-              <label className={`field span-2 ${errors.cardNumber ? 'has-error' : ''}`} htmlFor="cardNumber">
-                <span className="field__label">Card number</span>
-                <div className="field__with-tag">
-                  <input
-                    id="cardNumber"
-                    value={form.cardNumber}
-                    onChange={update('cardNumber')}
-                    inputMode="numeric"
-                    autoComplete="cc-number"
-                    placeholder="4242 4242 4242 4242"
-                  />
-                  <span className="card-tag">{cardBrand(form.cardNumber)}</span>
-                </div>
-                {errors.cardNumber && <span className="field-error">{errors.cardNumber}</span>}
-              </label>
-              {field('expiry', 'Expiry', { inputMode: 'numeric', autoComplete: 'cc-exp', placeholder: 'MM/YY' })}
-              {field('cvc', 'CVC', { inputMode: 'numeric', autoComplete: 'cc-csc', placeholder: '123' })}
+            <div className="demo-panel">
+              <span className="demo-panel__badge">Demo</span>
+              <p>No payment is taken and no card details are asked for.</p>
             </div>
           </section>
 
@@ -214,15 +157,13 @@ export default function Checkout() {
           <button type="submit" className="button button--dark button--block button--lg" disabled={processing}>
             {processing ? (
               <>
-                <span className="spinner spinner--light" /> Processing payment…
+                <span className="spinner spinner--light" /> Placing demo order…
               </>
             ) : (
-              `Pay ${money(total)}`
+              'Demo checkout'
             )}
           </button>
-          <p className="fine-print fine-print--center">
-            By placing this order you agree to the demo terms. No real payment is taken.
-          </p>
+          <p className="fine-print fine-print--center">By placing this order you agree to the demo terms.</p>
         </div>
 
         <aside className="checkout__summary">
