@@ -564,23 +564,31 @@
   margin: -0.6rem 0 1.1rem;
 }
 
-.field__with-tag {
-  position: relative;
+.demo-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
 }
 
-.field__with-tag input {
-  padding-right: 5.5rem;
+.demo-panel p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
-.card-tag {
-  position: absolute;
-  right: 0.85rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+.demo-panel__badge {
+  flex: none;
+  padding: 0.32rem 0.6rem;
+  border-radius: var(--pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted-soft);
 }
 
 .checkout__summary {
